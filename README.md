@@ -2,6 +2,8 @@
 
 A modern quiz application built with HTML, CSS, and JavaScript.
 
+**[▶ Try it live](https://messtiso.github.io/QuizTime/)**
+
 This project started as a tutorial-based application and was progressively improved into a more polished, interactive, and reusable quiz experience.
 
 ---
@@ -62,33 +64,30 @@ Version 2 expands the original tutorial project by improving the code structure,
 
 ## How to Run
 
-1. Clone or download the repository  
-2. Run the project using a local server (e.g. VS Code Live Server)  
-3. Open `index.html` in your browser  
+The quiz loads its questions from `questions.json` with `fetch`, so it needs to be served over HTTP; opening `index.html` directly from your file system won't work.
+
+```bash
+git clone https://github.com/Messtiso/QuizTime.git
+cd QuizTime
+python -m http.server 8000     # or use the VS Code Live Server extension
+```
+
+Then open http://localhost:8000.
 
 ---
 
 ## Customising Quiz Questions
 
-You can easily create your own quizzes by editing the `questions.json` file.
+You can create your own quiz by editing `questions.json`:
 
-### How to customise your questions
+1. Open `questions.json`
+2. Delete the existing questions if you want to replace them
+3. Add your own questions in the format below, or generate them with an AI tool using the example prompt
+4. Save the file and refresh the app
 
-1. How to Create a New Quiz
-2. Open the questions.json file
-3. Delete the existing questions if you want to replace them
-4. Use an AI tool to generate new questions using the example prompt below
-5. Copy the generated output into questions.json
-6. Save the file
-7. Refresh the app in your browser
+### Question format
 
-
-### Example AI Prompt
-
-Give me (input number of desired questions) multiple-choice quiz questions in JSON format.
-
-Use this exact structure:
-
+```json
 [
   {
     "question": "Question here",
@@ -100,6 +99,13 @@ Use this exact structure:
     ]
   }
 ]
+```
+
+### Example AI prompt
+
+```text
+Give me (number) multiple-choice quiz questions in JSON format, using the exact
+structure above.
 
 Rules:
 - Return valid JSON only
@@ -107,10 +113,11 @@ Rules:
 - Only 1 answer should be correct
 - Do not include explanations
 
-Topic: (input topic)
+Topic: (your topic)
+```
 
 ---
 
-## End
-I hope this quiz app helps you study enjoy :).
+## Licence
 
+[MIT](LICENSE)
